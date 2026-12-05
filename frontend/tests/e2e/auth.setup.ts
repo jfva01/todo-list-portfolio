@@ -18,5 +18,5 @@ setup('authenticate', async ({ page }) => {
   await expect(page.getByTestId('create-tarea-button')).toBeVisible();
 
   // Guardar sesión
-  await page.context().storageState({ path: 'storageState.json' });
+  await page.context().storageState({ path: 'playwright/.auth/user.json' });
 });
