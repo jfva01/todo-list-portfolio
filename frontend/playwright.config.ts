@@ -11,6 +11,9 @@ import { defineConfig, devices } from '@playwright/test';
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
+
+const authFile = 'playwright/.auth/user.json';
+
 export default defineConfig({
   testDir: './tests',
   /* Run tests in files in parallel */
@@ -48,7 +51,7 @@ export default defineConfig({
       name: 'chromium',
       use: {
         ...devices['Desktop Chrome'],
-        storageState: 'storageState.json',
+        storageState: authFile,
       },
       dependencies: ['setup'],
     },
@@ -56,7 +59,7 @@ export default defineConfig({
       name: 'firefox',
       use: {
         ...devices['Desktop Firefox'],
-        storageState: 'storageState.json',
+        storageState: authFile,
       },
       dependencies: ['setup'],
     },
@@ -64,7 +67,7 @@ export default defineConfig({
       name: 'webkit',
       use: {
         ...devices['Desktop Safari'],
-        storageState: 'storageState.json',
+        storageState: authFile,
       },
       dependencies: ['setup'],
     },
