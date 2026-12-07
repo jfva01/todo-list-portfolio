@@ -46,6 +46,7 @@ export default defineConfig({
     {
       name: 'setup',
       testMatch: /.*\.setup\.ts/,
+      teardown: 'cleanup',
     },
     {
       name: 'chromium',
@@ -70,6 +71,10 @@ export default defineConfig({
         storageState: authFile,
       },
       dependencies: ['setup'],
+    },
+    {
+      name: 'cleanup',
+      testMatch: /.*\.teardown\.ts/,
     },
   ],
 
