@@ -181,5 +181,4 @@ export const TaskItem = ({
       </div>
     </li>
   );
-  console.log("highlightedId en TaskItem:", highlightedId);
 };
